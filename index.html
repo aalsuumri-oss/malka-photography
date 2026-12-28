@@ -115,6 +115,7 @@ dialog .x{min-height:44px;padding-inline:8px;font-weight:400}
 .pack .l{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap}
 .pack h3{font-size:clamp(28px,3.4vw,40px)}
 .pack .p{font-weight:500;font-size:18px;color:#8a2a17}
+.pack .p b{font-size:clamp(34px,4vw,48px);line-height:1}
 .pack ul{margin:12px 0 0;padding:0;list-style:none}
 .pack li{padding-block:3px;padding-inline-start:22px;position:relative}
 .pack li::before{content:"";position:absolute;inset-inline-start:2px;top:.85em;width:7px;height:7px;background:#b57f28;transform:rotate(45deg)}
@@ -196,9 +197,9 @@ footer .mark{font-size:clamp(56px,10vw,120px);line-height:1.2}
 {
 /* ===== عدّل الباقات والأسعار هنا ===== */
 const PACKS=[
- {name:'تصوير فوتوغرافي',price:'السعر يُعلن قريبًا',img:'salah-set',items:['تفاصيل العريس: الخنجر والبشت والعطر','بورتريه العريس','عقد القران والتهاني','تسليم رقمي للصور بعد المعالجة']},
- {name:'صور وفيديو',price:'السعر يُعلن قريبًا',img:'lantern',items:['كل ما في باقة التصوير الفوتوغرافي','فيلم سينمائي قصير لليلة الملكة']},
- {name:'الليلة كاملة',price:'السعر يُعلن قريبًا',img:'salah-seat',items:['كل ما في باقة الصور والفيديو','تصوير التجهيز ولبس المصر والبشت','صور جماعية للأهل والأصحاب','مقاطع قصيرة للنشر']}
+ {name:'تصوير فوتوغرافي',price:'80',img:'salah-set',items:['3 إلى 5 صور شخصية للمعرس بتصوير احترافي','تصوير التجهيز ولبس المصر والبشت','صور المعرس مع العائلة','10 إلى 15 صورة أثناء الملكة','20 صورة معدّلة للتبريكات','تسليم جميع الصور الأخرى دون تعديل']},
+ {name:'صور وفيديو',price:'150',img:'lantern',items:['كل صور الباقة الأولى','فيديو ممنتج مدته دقيقة، من التجهيز إلى الملكة']},
+ {name:'الليلة كاملة',price:'200',img:'salah-seat',items:['كل ما في باقة الصور والفيديو','عدد صور أكثر وفيديو أطول','ألبوم ديجيتال مقاس 10×10','تصوير درون عند عقد القران']}
 ];
 /* ===== صور المعرض: [الملف، العرض÷الارتفاع، الوصف] ===== */
 const SHOTS=[['salah-seat',2/3,'العريس جالسًا بالبشت العاجي والسيف'],['zari',16/9,'سيف فضي على تطريز البشت'],['sword',2/3,'بورتريه العريس تحت الثريا'],['salah-watch',3/2,'ساعة العريس في علبتها'],['salah-sword',2/3,'العريس والسيف على كتفه'],['groom',16/9,'العريس بالبشت الأسود المطرّز'],['salah-set',2/3,'طقم العريس: خنجر وعطر وعلبة هدايا'],['salah-khanjar',3/2,'العريس يثبّت الخنجر'],['hug',.715,'العريس يعانق أحد كبار الأهل'],['wrist',16/9,'ساعة العريس وحافة البشت'],['night',2/3,'العريس أمام الجامع ليلًا'],['set',16/9,'خنجر وعطر وساعة'],['salah-ivory',2/3,'مقبض الخنجر العاجي'],['massar',16/9,'لفّ المصر'],['arches',2/3,'العريس بين الأقواس'],['bisht-tall',.607,'صديق يعدّل بشت العريس']];
@@ -269,7 +270,7 @@ box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(1);if(e.key==='Ar
 $('play').onclick=()=>{$('play').hidden=true;$('vid').play().catch(()=>{});$('vid').focus()};
 
 /* الباقات */
-$('packs').innerHTML=PACKS.map((p,i)=>`<button class="pack" data-i="${i}" aria-pressed="${!i}"><span class="l"><h3>${p.name}</h3><span class="p">${p.price}</span></span><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
+$('packs').innerHTML=PACKS.map((p,i)=>`<button class="pack" data-i="${i}" aria-pressed="${!i}"><span class="l"><h3>${p.name}</h3><span class="p"><b>${p.price}</b> ريال عُماني</span></span><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
 $('show').innerHTML=PACKS.map((p,i)=>`<img src="img/${p.img}.jpg" alt="" class="${i?'':'on'}">`).join('');
 const packs=[...$('packs').children],pics=[...$('show').children];let on=0;
 const pick=i=>{if(i===on)return;pics.forEach((m,k)=>m.className=k===on?'was':'');pics[i].offsetWidth;pics[i].className='on';
