@@ -125,6 +125,13 @@ footer{position:relative;min-height:86svh;display:flex;align-items:flex-end;over
 footer>img{position:absolute;inset:0;object-position:50% 40%}
 footer::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--deep) 6%,rgb(26 9 6/.8) 28%,transparent 66%)}
 footer .wrap{position:relative;z-index:1;padding-block:40px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.call{display:grid;justify-items:start}
+.call h2{font-size:26px;color:var(--soft)}
+.call a{font-weight:500;font-size:clamp(30px,4.4vw,46px);line-height:1.45;font-variant-numeric:tabular-nums;transition:color .3s}
+.call a:hover{color:var(--zari)}
+footer nav{flex-basis:100%;border-top:1px solid rgb(241 230 211/.25);padding-top:14px}
+.ask{display:inline-grid;place-items:center;min-height:52px;margin-top:30px;padding:8px 30px;border-radius:99px;background:var(--oud);color:var(--ivory);font-weight:400;transition:background .3s}
+.ask:hover{background:#8a2a17}
 footer .mark{font-size:clamp(56px,10vw,120px);line-height:1.2}
 
 @media(max-width:760px){
@@ -135,6 +142,7 @@ footer .mark{font-size:clamp(56px,10vw,120px);line-height:1.2}
  .reel button{height:58svh}
  header .wrap{height:64px}
  .mark{font-size:26px}
+ .wide{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.cloak{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -144,7 +152,7 @@ footer .mark{font-size:clamp(56px,10vw,120px);line-height:1.2}
 
 <header id="bar"><div class="wrap">
   <a class="mark" href="#home">ملكات</a>
-  <nav aria-label="أقسام الموقع"><a href="#evening">الليلة</a><a href="#works">الأعمال</a><a href="#film">الفيديو</a><a href="#packages">الباقات</a></nav>
+  <nav aria-label="أقسام الموقع"><a href="#evening">الليلة</a><a href="#works">الأعمال</a><a href="#film">الفيديو</a><a href="#packages">الباقات</a><a class="wide" href="#contact">التواصل</a></nav>
 </div></header>
 
 <main>
@@ -182,14 +190,16 @@ footer .mark{font-size:clamp(56px,10vw,120px);line-height:1.2}
 
 <section class="prices" id="packages">
   <div class="wrap">
-    <div><h2>الباقات والأسعار</h2><div id="packs"></div></div>
+    <div><h2>الباقات والأسعار</h2><div id="packs"></div><a class="ask" href="#contact">أعجبتك باقة؟ تواصل معنا</a></div>
     <div class="show" id="show"></div>
   </div>
 </section>
 </main>
 
-<footer><img src="img/group.jpg" alt="صورة جماعية للعريس مع أهله وأصحابه تحت الثريات" loading="lazy">
-  <div class="wrap"><div class="mark">ملكات</div><nav aria-label="روابط أسفل الصفحة"><a href="#home">البداية</a><a href="#works">الأعمال</a><a href="#packages">الباقات</a></nav></div>
+<footer id="contact"><img src="img/group.jpg" alt="صورة جماعية للعريس مع أهله وأصحابه تحت الثريات" loading="lazy">
+  <div class="wrap"><div class="mark">ملكات</div>
+  <div class="call"><h2>للتواصل</h2><a href="tel:+96898950333" dir="ltr">9895 0333</a><a href="tel:+96891747473" dir="ltr">9174 7473</a></div>
+  <nav aria-label="روابط أسفل الصفحة"><a href="#home">البداية</a><a href="#works">الأعمال</a><a href="#packages">الباقات</a></nav></div>
 </footer>
 
 <dialog id="box" aria-label="عرض الصورة"><img id="big" alt=""><div><button class="x" id="close">إغلاق</button><span class="arrows"><button id="bp" aria-label="السابقة"><svg class="a" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button><button id="bn" aria-label="التالية"><svg class="a" viewBox="0 0 20 20"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button></span></div></dialog>
